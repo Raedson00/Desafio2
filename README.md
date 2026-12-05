@@ -1,20 +1,29 @@
-# Desafio 2 — Análise de Vendas (Programa Trilhas)
+# Desafio 2 — Análise de Vendas de Smartphones (Programa Trilhas)
 
-Análise exploratória de dados e teste de hipótese sobre a base consolidada de vendas (`dados/Vendas Finais.xlsx`), reunindo as abas **Vendas**, **Vendedores** e **Produtos** numa única tabela para análise no Google Colab.
+Análise exploratória e teste de hipótese com a base `dados/Vendas Finais.xlsx` (vendas de smartphones em 2020).
 
 ## Integrantes
 - Raedson dos Santos Nascimento
+- *(adicionar os demais, se houver)*
 
-## Estrutura do Repositório
-- `dados/Vendas Finais.xlsx`: Base original com 3.000 registos e três abas (`Vendas`, `Vendedores` e `Produtos`).
-- `Desafio_2_Vendas.ipynb`: Notebook com carregamento e junção das abas, inspeção dos dados, perguntas de negócio, estatística descritiva, gráficos exploratórios e teste de hipótese.
-- `README.md`: Documentação do projeto e resumo dos resultados.
+## Base
+Planilha com 3 abas: **Vendas** (3.000 linhas), **Vendedores** (125) e **Produtos** (120). Está na pasta `dados/`, sem alterações. No notebook, juntamos as três abas e criamos `Valor_Total = Quantidade × Preço` e `Mes`.
 
-## Principais Resultados
-- **Preparação e inspeção:** Junção das três abas, criação das colunas `Valor_Total` e `Mes` e verificação de linhas, colunas, tipos de dados, valores nulos e duplicados.
-- **Perguntas de negócio:** Levantamento de faturamento por mês e por estado, desempenho por marca (`Empresa`) e armazenamento ($\ge 128\text{ GB}$), além da comparação entre **Android** e **iOS**.
-- **Estatística descritiva e gráficos:** Cálculo de tendência central e dispersão (`mean`, `50%`, `std`, `min`, `max`), tabelas de frequência e gráficos de frequência por sistema, frequência por empresa e faturamento mensal.
-- **Teste de hipótese (Mann-Whitney U):** Comparação de `Valor_Total` entre **Android** (`2.014` vendas; média `R$ 17.227,03`; mediana `R$ 9.519,57`) e **iOS** (`986` vendas; média `R$ 18.839,96`; mediana `R$ 11.902,74`), com `U = 896185.00` e `valor-p = 0.000014` ($< 0,05$), rejeitando $H_0$ e indicando diferença estatisticamente significativa entre os grupos.
+## Perguntas
+1. O faturamento muda de mês para mês?
+2. Quais estados mais faturam?
+3. O valor de uma venda de iOS é diferente do de uma venda Android? *(teste de hipótese)*
 
-## Reflexão: Python vs. Planilhas
-As planilhas são práticas para consultas rápidas e visuais simples, mas o Python facilita repetir análises com segurança, cruzar tabelas, padronizar gráficos e aplicar testes estatísticos formais de forma documentada.
+## Principais conclusões
+- **P1:** o faturamento mensal fica em torno de R$ 4,4 milhões, sem padrão claro no ano.
+- **P2:** SP concentra cerca de 31% do faturamento (R$ 16,6 milhões).
+- **P3 (Mann-Whitney U):** H0 = não há diferença no valor por venda entre Android e iOS. Com U = 896.185 e **valor-p ≈ 0,000014** (< 0,05), rejeitamos H0: as vendas de iOS têm valor maior (mediana R$ 11.903 × R$ 9.520). A diferença vem do preço dos aparelhos, e não da quantidade comprada.
+
+## Limitações
+Só um ano de dados, sem custo/lucro, e iOS na base é só Apple (Android reúne Samsung, Lenovo e ASUS).
+
+## Divisão do trabalho
+*(Preencham aqui quem fez cada parte: limpeza dos dados, gráficos, teste de hipótese, README.)*
+
+## Como rodar
+Abra `Desafio_2_Vendas.ipynb` (VS Code ou Google Colab, enviando a pasta `dados/`) e use "Reiniciar e executar tudo". Bibliotecas: pandas, matplotlib, seaborn, scipy, openpyxl.
