@@ -21,5 +21,3 @@ Planilha com 3 abas: **Vendas** (3.000 linhas), **Vendedores** (125) e **Produto
 
 ## Como o trabalho foi feito
 Trabalho individual. Raedson fez a junção e a conferência dos dados, as perguntas, os gráficos, o teste de hipótese e o README.
-
-```
