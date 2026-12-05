@@ -22,13 +22,4 @@ Planilha com 3 abas: **Vendas** (3.000 linhas), **Vendedores** (125) e **Produto
 ## Como o trabalho foi feito
 Trabalho individual. Raedson fez a junção e a conferência dos dados, as perguntas, os gráficos, o teste de hipótese e o README.
 
-## Como rodar
-Abra o `Desafio_2_Vendas.ipynb` (no VS Code ou no Google Colab, enviando também a pasta `dados/`) e use "Reiniciar e executar tudo". Bibliotecas usadas: pandas, matplotlib, seaborn, scipy e openpyxl.
-
-## Estrutura do repositório
-```
-├── dados/
-│   └── Vendas Finais.xlsx
-├── Desafio_2_Vendas.ipynb
-└── README.md
 ```
